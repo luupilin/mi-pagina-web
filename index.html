@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndieVerse - Mundo de Videojuegos Indie</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Encabezado y Menú de Navegación -->
+    <header>
+        <div class="logo">🎮 IndieVerse</div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#destacados">Destacados</a></li>
+                <li><a href="#curiosidades">Curiosidades</a></li>
+                <li><a href="#comunidad">Comunidad</a></li>
+                <li><a href="#asistente-ia">🤖 Ayuda IA</a></li>
+            </ul>
+        </nav>
+        <!-- Funcionalidad JS 1: Botón Modo Oscuro/Claro -->
+        <button id="btn-tema" class="btn-secundario">🌙 Modo Oscuro</button>
+    </header>
+
+    <!-- Sección Principal (Hero) -->
+    <main id="inicio" class="hero">
+        <h1>Explorá el universo de los juegos independientes</h1>
+        <p>Descubrí historias únicas, arte increíble y mecánicas innovadoras creadas por pequeños estudios.</p>
+        <a href="#destacados" class="btn-principal">Ver Juegos</a>
+    </main>
+
+    <!-- Sección de Contenido 1: Tarjetas de Juegos -->
+    <section id="destacados" class="contenedor">
+        <h2>Juegos Destacados del Mes</h2>
+        <div class="grid-tarjetas">
+            <article class="tarjeta">
+                <img src="https://unsplash.com" alt="Juego Retro">
+                <h3>Pixel Quest</h3>
+                <p>Una aventura de plataformas con estética de 16 bits y banda sonora original.</p>
+                <button class="btn-like" onclick="sumarVoto(this)">❤️ Me gusta (<span>0</span>)</button>
+            </article>
+
+            <article class="tarjeta">
+                <img src="https://unsplash.com" alt="Juego Espacial">
+                <h3>Nebula Drift</h3>
+                <p>Exploración espacial en un mundo abierto lleno de misterios por resolver.</p>
+                <button class="btn-like" onclick="sumarVoto(this)">❤️ Me gusta (<span>0</span>)</button>
+            </article>
+
+            <article class="tarjeta">
+                <img src="https://unsplash.com" alt="Juego Estrategia">
+                <h3>Cyber Tactics</h3>
+                <p>Estrategia por turnos ambientada en una ciudad futurista cyberpunk.</p>
+                <button class="btn-like" onclick="sumarVoto(this)">❤️ Me gusta (<span>0</span>)</button>
+            </article>
+        </div>
+    </section>
+
+    <!-- Sección de Contenido 2: Información Oculta/Visible -->
+    <section id="curiosidades" class="contenedor seccion-alterna">
+        <h2>¿Qué hace especial a un juego Indie?</h2>
+        <p>Los videojuegos independientes son desarrollados sin el apoyo financiero de grandes empresas.</p>
+        
+        <!-- Funcionalidad JS 2: Mostrar/Ocultar Información -->
+        <button id="btn-info" class="btn-principal">Leer más sobre su historia</button>
+        <div id="info-extra" class="oculto">
+            <p><strong>Dato clave:</strong> Gracias a herramientas accesibles y tiendas digitales, hoy cualquier equipo pequeño puede publicar su juego a nivel mundial, logrando éxitos históricos como <em>Hollow Knight</em>, <em>Celeste</em> o <em>Undertale</em>.</p>
+        </div>
+    </section>
+
+    <!-- Sección de Contenido 3: Formulario con Validación -->
+    <section id="comunidad" class="contenedor">
+        <h2>Sumate a nuestra comunidad</h2>
+        <p>Dejanos tu recomendación de juego indie para incluirlo en la próxima actualización.</p>
+        
+        <!-- Funcionalidad JS 3: Formulario Validado -->
+        <form id="formulario-contacto" class="formulario">
+            <label for="nombre">Tu Nombre:</label>
+            <input type="text" id="nombre" placeholder="Ej: Alex">
+
+            <label for="juego">Juego Recomendado:</label>
+            <input type="text" id="juego" placeholder="Ej: Stardew Valley">
+
+            <button type="submit" class="btn-principal">Enviar Recomendación</button>
+            <p id="mensaje-formulario" class="mensaje"></p>
+        </form>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Ayuda o Sugerencia con IA -->
+    <section id="asistente-ia" class="contenedor seccion-alterna">
+        <h2>🤖 Asistente Virtual: Ayuda y Sugerencias</h2>
+        <p>¿No sabés qué jugar o tenés dudas sobre la página? Pedile una sugerencia a nuestra IA.</p>
+
+        <div class="chat-contenedor">
+            <!-- Ventana donde aparecen los mensajes -->
+            <div id="chat-mensajes" class="chat-mensajes">
+                <div class="mensaje-ia">
+                    <strong>IndieBot IA:</strong> ¡Hola! 👋 Soy el asistente de IndieVerse. Podés pedirme recomendaciones (ej: <em>"recomendar aventura"</em>, <em>"juego tranquilo"</em>) o pedirme <em>"ayuda"</em> sobre cómo usar la web.
+                </div>
+            </div>
+
+            <!-- Botones de sugerencias rápidas -->
+            <div class="sugerencias-rapidas">
+                <button type="button" class="btn-chip" onclick="enviarSugerencia('Recomendar aventura')">🗡️ Aventura</button>
+                <button type="button" class="btn-chip" onclick="enviarSugerencia('Juego tranquilo')">🌿 Tranquilo</button>
+                <button type="button" class="btn-chip" onclick="enviarSugerencia('Juego de estrategia')">🧠 Estrategia</button>
+                <button type="button" class="btn-chip" onclick="enviarSugerencia('Ayuda')">❓ Ayuda</button>
+            </div>
+
+            <!-- Barra para escribir -->
+            <form id="chat-form" class="chat-input-grupo">
+                <input type="text" id="chat-input" placeholder="Escribí tu consulta o pedí una recomendación..." autocomplete="off">
+                <button type="submit" class="btn-principal">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>Proyecto Integrador - Desarrollado por el Grupo [Nombre del Grupo] © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
